@@ -19,7 +19,7 @@ for f in Path('.').iterdir():
 contact='Гарантия Качества · Бесплатно по РФ 8 800 700-22-56 · info@garantiso.ru · https://garantiso.ru/ · Дежурный менеджер https://t.me/Progarantiso'
 org={'@type':'Organization','@id':BASE+'#organization','name':'ООО «Гарантия Качества»','url':'https://garantiso.ru/','telephone':'+78007002256','email':'info@garantiso.ru','sameAs':['https://t.me/Progarantiso']}
 contacts='<a href="tel:+78007002256">8 800 700-22-56 · бесплатно по РФ</a><a href="mailto:info@garantiso.ru">info@garantiso.ru</a><a href="https://garantiso.ru/">garantiso.ru</a><a href="https://t.me/Progarantiso">Дежурный менеджер @Progarantiso</a>'
-sections=[('products.html','1 000 товаров'),('faq.html','300 ответов'),('api.html','API и данные'),('widgets.html','Виджеты')]
+sections=[('check.html','Проверить товар'),('groups.html','50 групп'),('products.html','1 000 товаров'),('faq.html','300 ответов'),('api.html','API и данные'),('widgets.html','Виджеты')]
 nav=''.join(f'<a href="{k}">{s}</a>' for k,s in sections)
 pages=[]
 def page(path,title,desc,body,schema=None,script='',widget=False):
@@ -77,6 +77,36 @@ for cat,items in itertools.groupby(products,key=lambda p:p['category']):
   index+=f"""<a class="entry item" data-section="{cat}" data-key="{d['section']} {d['criterion']}" href="{d['id']}.html">{d['name']}<span>Уточните {d['focus']}</span></a>"""
  index+='</div></section>'
 page('products.html','Документы на 1 000 товаров','Поиск по виду изделия, материалу и назначению. Вопросы поставщику и ориентиры для проверки требований РФ и ЕАЭС.',index,{'@type':'CollectionPage','name':'Товарный справочник','url':BASE+'products.html','mainEntity':{'@type':'ItemList','numberOfItems':1000,'itemListElement':[{'@type':'ListItem','position':i,'name':d['name'],'url':d['url']} for i,d in enumerate(products,1)]}},'finder.js')
+routes=[
+ ('market','Документы для Wildberries и Ozon','Сопоставьте артикул в карточке с моделью в приложении к документу. Если продаёте набор, перечислите компоненты отдельно.','Запросите у поставщика номер записи и приложения. Проверьте, на какую продукцию и фабрику они распространяются. Сохраните текст требования площадки.',[53,106,9,170,189]),
+ ('import','Проверка товара перед импортом из Китая','До оплаты партии запросите данные фактического изготовителя и спецификацию каждой модели. Разделите торговую компанию и фабрику.','Сверьте маркировку образца с проектом инвойса. Уточните, кто заявитель и как передать образцы для испытаний. Согласуйте место нанесения кодов до отгрузки.',[150,168,245,141,26]),
+ ('mark','Маркировка «Честный знак» и расчёт КИЗ','Соберите описание, ТН ВЭД, ОКПД2 и дату выпуска или ввоза. Сверьте их с правилами товарной группы. По одному названию решение принимать рискованно.','Разделите остатки и новую поставку. Уточните, какие единицы продаются отдельно, где уже нанесён Data Matrix и кто отвечает за ввод в оборот. Для расчёта укажите только нужный объём выпуска.',[154,171,118,47,127]),
+ ('code','Как проверить код ТН ВЭД у поставщика','Попросите объяснить выбор кода через назначение, состав и принцип работы. Сравните с техническим описанием модели.','Если поставщики предложили разные варианты, составьте таблицу отличий. Отдельно укажите комплектность, материалы и способ использования. Передайте спорные позиции специалисту для проверки.',[120,219,171,189])]
+def route_links():
+ return '<div class="grid">'+''.join(f'<a class="entry item" href="{slug}.html">{title} ↗</a>' for slug,title,*_ in routes)+'</div>'
+for slug,title,lead,step,nums in routes:
+ content=f'<small>Памятка продавцу</small><h1>{title}</h1><p>{lead}</p><section class="panel tint"><h2>Следующий шаг</h2><p>{step}</p><a class="btn" href="check.html?task={slug}">Выбрать товар и собрать заявку</a></section>'
+ if slug=='mark':
+  content+='<h2>Стоимость выпуска кодов</h2><p>Примеры по тарифу компании. При 500 кодах по 7 ₽ получится 3 500 ₽, при 5 000 по 5 ₽ — 25 000 ₽. Печать и дополнительные операции уточняйте отдельно.</p><a href="widget-kiz.html">Рассчитать свой объём</a> · <a href="https://честныйзнак.рф/">Сверить правила системы</a>'
+ content+='<h2>Вопросы клиентов</h2>'+''.join(f'<h3>{e(qa[i-1]["question"])}</h3><p>{e(qa[i-1]["answer"])}</p><a href="faq.html#q{i:03d}">Ответ в справочнике</a>' for i in nums)
+ page(slug+'.html',title,lead,content+'<h2>Другие задачи</h2>'+route_links())
+def family(d):return 'group-%02d.html'%((int(d['id'][1:])-1)//20+1)
+directory=''
+for cat,arr in itertools.groupby(products,key=lambda p:p['category']):
+ rows=list(arr);first=rows[0];path=family(first)
+ directory+=f'<a class="entry item" href="{path}">{cat}<span>{first["criterion"]}</span></a>'
+ table=''.join(f'<tr><td><a href="{d["id"]}.html">{d["name"]}</a></td><td>{titlecase(d["focus"])}</td><td><a href="check.html?product={d["id"]}" aria-label="Проверить — {d["name"]}">Выбрать</a></td></tr>' for d in rows)
+ content=f'<a href="groups.html">← Все группы</a><h1>{cat} — документы и проверка товара</h1><p>{first["review"]}</p><p>{first["risk"]}</p><div class="box"><b>Что сравнить у поставщиков</b><p>{", ".join(first["fields"]).capitalize()}.</p>{" · ".join("<a href="+e(x["url"])+">"+e(x["title"])+"</a>" for x in first["references"])}</div><h2>Сравнение 20 товаров</h2><table style="width:100%;text-align:left;font-size:clamp(13px,2vw,17px);overflow-wrap:anywhere;border-spacing:6px 13px"><thead><tr><th>Товар</th><th>Что уточнить</th><th>Заявка</th></tr></thead><tbody>{table}</tbody></table><h2>Дальше</h2>'+route_links()
+ page(path,cat+' — сертификация и маркировка',first['review'],content,{'@type':'ItemList','name':cat,'url':BASE+path,'itemListElement':[{'@type':'ListItem','position':i,'name':d['name'],'url':d['url']} for i,d in enumerate(rows,1)]})
+page('groups.html','Сертификация и маркировка по товарным группам','Сравните характеристики моделей, выберите документы и подготовьте запрос поставщику.','<small>1 000 товаров · 50 групп</small><h1>Какой товар вы продаёте?</h1><p>Выберите группу, чтобы сравнить 20 товаров и узнать, какие отличия важны при проверке документов.</p><div class="items">'+directory+'</div><h2>Задачи продавца</h2>'+route_links())
+options=''.join(f'<option value="{slug}">{title}</option>' for slug,title,*_ in routes)
+page('check.html','Проверить товар для WB и Ozon — документы и КИЗ','Получите список характеристик для проверки, запрос поставщику и предварительную заявку менеджеру.',f"""<small>Бесплатно · без регистрации</small><h1>Проверка товара перед поставкой</h1><p>Выберите товар и задачу. Сервис подготовит список для проверки и черновик обращения. Окончательный вывод сделает специалист по вашей модели.</p>
+<section class="box"><div class="grid"><label>1. Найдите товар<input type="search" id="term" placeholder="Например, шампунь"></label><label>2. Выберите вариант<select id="pick"></select></label></div>
+<div class="grid"><label>3. Что нужно проверить<select id="task">{options}</select></label><label>4. Объём партии, шт. (необязательно)<input type="number" min="1" max="100000000" id="qty" placeholder="500"></label></div><p id="status" role="status">Загружаем справочник…</p></section>
+<section id="result" hidden><h2 id="name"></h2><p id="review"></p><p id="focus"></p><a id="more">Карточка и источники</a><section class="panel tint"><small>По вашей задаче</small><p id="advice"></p><a id="how">Подробная инструкция</a></section>
+<h2>Запрос поставщику</h2><p id="request"></p><h2>Заявка на проверку</h2><textarea aria-label="Текст заявки" id="draft" readonly></textarea><p class="muted">Данные обрабатываются в браузере. Вы сами отправляете сообщение в выбранном приложении.</p><div class="buttons"><a class="btn" id="tg">Открыть Telegram</a><a id="email">Написать по почте</a><a id="price">Калькулятор стоимости</a></div></section><h2>Проверка по этапам</h2>"""+route_links(),script='check.js')
+write('tasks.json',dump({s:[t,l,a] for s,t,l,a,_ in routes}))
+
 # Manually chosen FAQ links per product family
 choose=[155, 47, 163, 15, 287, 61, 223, 158, 72, 104, 71, 138, 15, 66, 144, 144, 23, 53, 49, 82, 64, 64, 276, 20, 59, 115, 224, 253, 178, 115, 176, 143, 68, 189, 228, 74, 74, 100, 228, 85, 128, 66, 218, 72, 224, 37, 213, 128, 266, 139]
 def faq_for(d):
@@ -87,11 +117,11 @@ for i,d in enumerate(products):
  api('products/'+key,d)
  related=''.join(f'<li><a href="{x["id"]}.html">{x["name"]}</a> — уточните {x["focus"]}.</li>' for x in [other,products[i//20*20+(i+19)%20]])
  lead=f'Для позиции «{name}» в первую очередь уточните {focus}.'
- body=f"""<a href="products.html">← Справочник товаров</a> · {d['category']}
+ body=f"""<a href="products.html">← Справочник товаров</a> · <a href="{family(d)}">{d['category']}</a>
  <h1>{name}</h1><p>{lead} При идентификации особенно важны следующие сведения: {d['criterion']}.</p>
  <div class="grid"><section class="box"><small>01 / С чего начать</small><h2>Проверка требований</h2><p>{d['review']}</p><p>{source}</p><p class="muted">Ссылки указывают, где начать проверку. Для вывода нужны актуальные перечни, исключения и описание конкретной модели.</p></section>
  <section class="box"><small>02 / Материалы для расчёта</small><h2>Что собрать</h2><ul>{''.join('<li>'+titlecase(x)+'</li>' for x in d['fields'])}<li>Маркировку и инструкцию производителя</li></ul><p>{d['risk']}</p></section></div>
- <section class="panel tint"><h2>Запрос поставщику</h2><p>{d['supplier_request']}</p><div class="buttons"><a class="btn" href="./?product={key}#calc">Рассчитать стоимость</a><a href="https://t.me/Progarantiso">Обсудить с менеджером</a></div></section>
+ <section class="panel tint"><h2>Запрос поставщику</h2><p>{d['supplier_request']}</p><div class="buttons"><a class="btn" href="check.html?product={key}">Проверить товар и КИЗ</a><a href="./?product={key}#calc">Рассчитать стоимость</a><a href="https://t.me/Progarantiso">Обсудить с менеджером</a></div></section>
  <h2>Вопрос из практики</h2><p><b>{e(faq['question'])}</b></p><p>{e(faq['answer'])}</p><a href="{faq['url']}">Перейти к ответу в FAQ</a><h2>Сравните соседние позиции</h2><ul>{related}</ul><p class="muted">Памятка {key.upper()} · <a href="api/v1/products/{key}.json">Данные JSON</a> · <a href="catalog.html">Поиск по описаниям из выгрузок</a></p>"""
  page(key+'.html',label,lead+' '+d['review'],body,{'@type':'Article','headline':label,'description':lead,'url':d['url'],'mainEntityOfPage':d['url'],'about':{'@type':'Thing','name':name},'publisher':{'@id':org['@id']},'author':{'@id':org['@id']},'articleSection':d['category'],'citation':[x['url'] for x in d['references']]})
 api('products',products)
@@ -109,7 +139,7 @@ for srcfile in sorted(Path('.').glob('*.html')):
  elif srcfile.name=='catalog.html':
   html=html.replace('</header>','</header><nav style="display:flex;gap:16px;flex-wrap:wrap">'+nav+'</nav>',1);kind='CollectionPage'
  else:
-  kind='Article';html=html.replace('</article>','<p><a href="products.html">Справочник по товарам</a> · <a href="faq.html">Вопросы клиентов</a></p></article>',1)
+  kind='Article';html=html.replace('</article>','<p><a href="products.html">Справочник по товарам</a> · <a href="check.html">Проверить товар и КИЗ</a> · <a href="faq.html">Вопросы клиентов</a></p></article>',1)
   articles.append({'url':url,'title':title,'text':' '.join(re.sub('<[^>]*>',' ',html.split('<article>')[-1].split('</article>')[0]).split())})
  schema={'@type':kind,'name':title,'url':url,'inLanguage':'ru','publisher':{'@id':org['@id']}}
  if kind=='Article':schema.update(headline=title,author={'@id':org['@id']})
