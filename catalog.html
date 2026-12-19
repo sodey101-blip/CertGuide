@@ -140,7 +140,7 @@ function show(){for(const i of found.slice(offset,offset+20)){
  let r=rows[i],b=document.createElement('button');b.style='background:#f4f7fa;color:#16344a;text-align:left;margin:6px 0;overflow-wrap:anywhere';b.textContent=(r[2]===2?'Пример':'Выгрузка')+' · '+r[0];b.onclick=()=>{selected=r;$('prod').value=r[1]<0?17:r[1];$('pick').textContent=['Выгрузка ФСА','Декларации за август 2025','Модельный пример'][r[2]]+' · '+r[0]+' · Проверьте категорию вручную.';update();$('pick').scrollIntoView()};$('list').append(b)}
 offset+=20;$('more').hidden=offset>=found.length;$('more').style.display=offset>=found.length?'none':'block'}
 function search(){let f=$('filter').value,t=norm($('q').value).trim().split(/\s+/);found=[];rows.forEach((r,i)=>{if((f==='a'||(f==='r'?r[2]<2:r[2]===2))&&t.every(w=>keys[i].includes(w)))found.push(i)});$('count').textContent='Найдено позиций — '+found.length;$('list').replaceChildren();offset=0;show()}
-$('q').oninput=search;$('filter').onchange=search;$('more').onclick=show;search()function calcKiz(){
+$('q').oninput=search;$('filter').onchange=search;$('more').onclick=show;search();function calcKiz(){
 const items=$('kn').value.trim().split(/[,; ]+/),used=$('ke').value.trim(),mail=$('km');
 mail.hidden=true;mail.removeAttribute('href');
 const sum=items.reduce((s,v)=>s+Number(v),0);
