@@ -1,0 +1,121 @@
+[
+  {
+    "product": "Детская пижама",
+    "question": "Какой возраст и рост указаны на ярлыке? Приложите состав ткани и фото комплекта.",
+    "check": "Сравните пижаму для малыша и для школьника отдельно. Уточните слой одежды и возраст до выбора формы оценки.",
+    "regulation": "ТР ТС 007/2011",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopDeti.php"
+  },
+  {
+    "product": "Детские ботинки",
+    "question": "Каковы размерный ряд и материалы верха, подкладки и подошвы?",
+    "check": "Уточните, заявлено ли специальное ортопедическое назначение. При таком заявлении нужна отдельная проверка.",
+    "regulation": "ТР ТС 007/2011",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopDeti.php"
+  },
+  {
+    "product": "Школьный рюкзак",
+    "question": "Для какого возраста он предназначен? Пришлите размеры и массу пустого рюкзака.",
+    "check": "Сверьте назначение в каталоге и на бирке. Туристическую модель для взрослых разберите отдельно.",
+    "regulation": "ТР ТС 007/2011",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopDeti.php"
+  },
+  {
+    "product": "Мягкая игрушка",
+    "question": "Каковы возрастная маркировка, наполнитель и способ крепления глаз?",
+    "check": "Для игровой модели проверьте сертификацию игрушек. Приложите фото швов и съёмных элементов.",
+    "regulation": "ТР ТС 008/2011",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopToys.php"
+  },
+  {
+    "product": "Детский конструктор",
+    "question": "Какой минимальный возраст указан на коробке? Есть ли магниты или батарейки?",
+    "check": "Для игрового набора проверьте сертификацию. Отделите коллекционные модели и приложите перечень деталей.",
+    "regulation": "ТР ТС 008/2011",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopToys.php"
+  },
+  {
+    "product": "Кукла",
+    "question": "Предназначена ли модель для игры? Есть ли аксессуары, звук или питание?",
+    "check": "Для игрушки проверьте сертификацию. Укажите комплектацию каждой версии, включая косметику в наборе.",
+    "regulation": "ТР ТС 008/2011",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopToys.php"
+  },
+  {
+    "product": "Крем для лица",
+    "question": "Каковы назначение, возраст потребителя и полный состав INCI?",
+    "check": "Сверьте заявленные эффекты с приложением 12. Для отбеливающих средств отдельно проверьте госрегистрацию, для обычного ухода — декларирование.",
+    "regulation": "ТР ТС 009/2011",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopParfum.php"
+  },
+  {
+    "product": "Шампунь",
+    "question": "Для взрослых или детей? Пришлите этикетку и состав INCI.",
+    "check": "Для детской косметики проверьте госрегистрацию по приложению 12. Для обычного взрослого шампуня начните с декларации.",
+    "regulation": "ТР ТС 009/2011",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopParfum.php"
+  },
+  {
+    "product": "Парфюмерная вода",
+    "question": "Какова концентрация спирта и какие объёмы флаконов планируются?",
+    "check": "Проверьте декларирование и отдельно требования к цифровой маркировке в РФ. Укажите, есть ли пробники.",
+    "regulation": "ТР ТС 009/2011",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopParfum.php"
+  },
+  {
+    "product": "Краска для волос",
+    "question": "Как действует состав? Есть ли окислитель и что входит в набор?",
+    "check": "Для химического окрашивания проверьте госрегистрацию по приложению 12. Запросите состав каждого компонента.",
+    "regulation": "ТР ТС 009/2011",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopParfum.php"
+  },
+  {
+    "product": "Футболка для взрослых",
+    "question": "Как изделие обозначено изготовителем? Есть ли непосредственный контакт с кожей?",
+    "check": "Если это бельевой трикотаж первого слоя, проверьте сертификацию. Не определяйте слой только по слову «футболка».",
+    "regulation": "ТР ТС 017/2011",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopProductLegkProm.php"
+  },
+  {
+    "product": "Худи для взрослых",
+    "question": "Предполагается ли носить изделие поверх футболки? Есть ли подкладка?",
+    "check": "Для обычного изделия второго слоя проверьте декларирование. Защитную спецодежду рассматривайте отдельно.",
+    "regulation": "ТР ТС 017/2011",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopProductLegkProm.php"
+  },
+  {
+    "product": "Постельное бельё для взрослых",
+    "question": "Какие предметы входят в комплект? Укажите волокнистый состав каждого.",
+    "check": "Для постельного белья проверьте сертификацию. Не включайте автоматически в ту же заявку одеяла и подушки.",
+    "regulation": "ТР ТС 017/2011",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopProductLegkProm.php"
+  },
+  {
+    "product": "Кроссовки для взрослых",
+    "question": "Это повседневная обувь или специальная защитная модель? Из чего сделан верх?",
+    "check": "Для повседневной пары проверьте декларирование. Запросите материалы подошвы и подкладки, отдельно проверьте маркировку.",
+    "regulation": "ТР ТС 017/2011",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopProductLegkProm.php"
+  },
+  {
+    "product": "Обеденный стол",
+    "question": "Для дома или детского учреждения? Укажите материал столешницы и размеры.",
+    "check": "Для бытовой модели проверьте декларирование. Выделите детские модели и мебель для учебных заведений.",
+    "regulation": "ТР ТС 025/2012",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopMebelProd.php"
+  },
+  {
+    "product": "Офисное кресло",
+    "question": "Какое назначение указано в паспорте? Есть ли газлифт и регулировки?",
+    "check": "Для обычной офисной модели проверьте декларирование. Приложите схему сборки и допустимую нагрузку.",
+    "regulation": "ТР ТС 025/2012",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopMebelProd.php"
+  },
+  {
+    "product": "Детская кровать",
+    "question": "Для какого возраста рассчитана кровать? Есть ли второй ярус и бортики?",
+    "check": "Для детской мебели проверьте сертификацию. Приложите чертёж с размерами и выделите матрас отдельной позицией.",
+    "regulation": "ТР ТС 025/2012",
+    "source": "https://eec.eaeunion.org/comission/department/deptexreg/tr/bezopMebelProd.php"
+  }
+]
