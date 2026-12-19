@@ -35,3 +35,8 @@
 [Запросить расчёт у «Гарантии Качества»](https://garantiso.ru/markirovka-chestnyj-znak/?utm_source=github&utm_medium=referral&utm_campaign=certguide&utm_content=marking) · [Все памятки](README.md)
 
 Материал для предварительной проверки. Итог зависит от характеристик товара и действующих требований.
+
+
+---
+
+[Сайт CertGuide](https://sodey101-blip.github.io/CertGuide/) · [Бесплатный звонок по России 8 800 700-22-56](tel:+78007002256) · [info@garantiso.ru](mailto:info@garantiso.ru) · [garantiso.ru](https://garantiso.ru/) · [Telegram дежурного менеджера @Progarantiso](https://t.me/Progarantiso)

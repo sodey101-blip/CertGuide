@@ -23,7 +23,7 @@
 
 Пример для поштучной маркировки. Чёрных футболок размера M — 80, размера L — 120, белых размера M — 60. Всего 260 единиц. Если на 40 единицах уже есть проверенные коды, остаётся подготовить 220. Для комплектов и наборов сначала уточните единицу маркировки.
 
-[Скачать калькулятор кодов](https://github.com/sodey101-blip/CertGuide/raw/refs/heads/main/index.html) · [Проверить маркировку одежды](marking.md)
+[Скачать калькулятор кодов](https://github.com/sodey101-blip/CertGuide/raw/refs/heads/main/catalog.html) · [Проверить маркировку одежды](marking.md)
 
 ## Где заказать КИЗы и как узнать стоимость?
 
@@ -32,3 +32,8 @@
 > Поставляем на Ozon и WB 260 футболок из Китая. Три варианта, GTIN есть. На 40 единицах маркировка проверена. Нужен расчёт на 220 кодов Data Matrix. Этикетки печатает фабрика. Укажите отдельно стоимость заказа кодов, подготовки файла для печати и сопровождения ввода в оборот. Какие данные нужны для проверки партии?
 
 [Получить расчёт маркировки под ключ](https://garantiso.ru/markirovka-chestnyj-znak/?utm_source=github&utm_medium=referral&utm_campaign=certguide&utm_content=kiz) · [Все разделы CertGuide](README.md)
+
+
+---
+
+[Сайт CertGuide](https://sodey101-blip.github.io/CertGuide/) · [Бесплатный звонок по России 8 800 700-22-56](tel:+78007002256) · [info@garantiso.ru](mailto:info@garantiso.ru) · [garantiso.ru](https://garantiso.ru/) · [Telegram дежурного менеджера @Progarantiso](https://t.me/Progarantiso)
