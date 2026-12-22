@@ -14,7 +14,7 @@ def api(file,d):write('api/v1/'+file+'.json',dump(d))
 def ld(d):return '<script type="application/ld+json">'+dump({'@context':'https://schema.org',**d}).replace('<',r'\u003c')+'</script>'
 def titlecase(t):return t[0].upper()+t[1:]
 for f in Path('.').iterdir():
- if f.is_file() and f.suffix in ('.html','.css','.js','.md','.json','.xml') and f.name not in ('sources.json','questions.json'):
+ if f.is_file() and f.suffix in ('.html','.css','.js','.md','.json','.xml','.webp') and f.name not in ('sources.json','questions.json'):
   shutil.copyfile(f,OUT/f.name)
 contact='Гарантия Качества · Бесплатно по РФ 8 800 700-22-56 · info@garantiso.ru · https://garantiso.ru/ · Дежурный менеджер https://t.me/Progarantiso'
 org={'@type':'Organization','@id':BASE+'#organization','name':'ООО «Гарантия Качества»','url':'https://garantiso.ru/','telephone':'+78007002256','email':'info@garantiso.ru','sameAs':['https://t.me/Progarantiso']}
@@ -216,3 +216,13 @@ with (OUT/'llms.txt').open('a',encoding='utf8') as stream:stream.write('\n- '+ne
 
 with (OUT/'llms.txt').open('a',encoding='utf8') as f39:
  for rec39 in records39:f39.write('- '+rec39['title']+' '+rec39['url']+'\n')
+
+for page in OUT.glob('*.html'):
+    html = page.read_text(encoding='utf8')
+    if 'site.css' not in html: continue
+    html = html.replace('</head>', '<link rel="stylesheet" href="modern.css"></head>', 1)
+    html = re.sub(r'</div></header><div class="wrap"><nav style="[^"]*">(.*?)</nav></div>',r'<details class="more"><summary>Сервисы ⌄</summary><nav>\1</nav></details></div></header>',html,count=1)
+    if page.name == 'index.html':
+        html = html.replace('и маркировка «Честный знак»</h1>', 'и маркировка <span>«Честный знак»</span></h1>').replace('<a href="#guides">100 статей</a>','<a href="check.html">Проверить товар ↗</a>')
+        html = html.replace('<div><div class="price">','<img src="shield.webp" alt="" class="shield"><div class="rates"><div class="price">',1)
+    page.write_text(html,encoding='utf8')
