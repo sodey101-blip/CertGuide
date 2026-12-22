@@ -224,5 +224,6 @@ for page in OUT.glob('*.html'):
     html = re.sub(r'</div></header><div class="wrap"><nav style="[^"]*">(.*?)</nav></div>',r'<details class="more"><summary>Сервисы ⌄</summary><nav>\1</nav></details></div></header>',html,count=1)
     if page.name == 'index.html':
         html = html.replace('и маркировка «Честный знак»</h1>', 'и маркировка <span>«Честный знак»</span></h1>').replace('<a href="#guides">100 статей</a>','<a href="check.html">Проверить товар ↗</a>')
+        html = re.sub(r'<div><svg[^>]*>.*?</svg>(?=<div class="price">)', "<div>", html, count=1, flags=re.S)
         html = html.replace('<div><div class="price">','<img src="shield.webp" alt="" class="shield"><div class="rates"><div class="price">',1)
     page.write_text(html,encoding='utf8')
