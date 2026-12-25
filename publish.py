@@ -126,11 +126,43 @@ for i,d in enumerate(products):
  page(key+'.html',label,lead+' '+d['review'],body,{'@type':'Article','headline':label,'description':lead,'url':d['url'],'mainEntityOfPage':d['url'],'about':{'@type':'Thing','name':name},'publisher':{'@id':org['@id']},'author':{'@id':org['@id']},'articleSection':d['category'],'citation':[x['url'] for x in d['references']]})
 api('products',products)
 # Integrate the existing public pages without changing their business logic.
+wb_return = 'market-05.html'
+wb_date = '2026-12-25'
+wb_sources = [
+ 'https://markirovka.ru/knowledge/tovarnye-gruppy/legkaya-promishlennost/vozvrat-v-oborot-legprom',
+ 'https://markirovka.ru/knowledge/tovarnye-gruppy/obschie-voprosy-gis/vernuli-tovar-s-brakom-obyazatelno-li-provodit-ego-peremarkirovku',
+ 'https://seller.wildberries.ru/instructions/ru/ru/material/step-two-items-packing-and-labeling-in-fbs']
+wb_desc = 'Возврат одежды с Wildberries. Как сверить КИЗ с заказом, отличить возврат в оборот от перемаркировки и разобрать спорные единицы перед новой поставкой.'
+def wb_update(html):
+ body = """<p><b>Нужен ли новый КИЗ?</b> Сам по себе возврат одежды с Wildberries не означает, что нужен новый код. Сначала сопоставьте конкретную вещь с заказом и проверьте, был ли её код выведен из оборота. Если Data Matrix цел и принадлежит этой вещи, проверьте историю операций до заказа новых кодов.</p>
+<p class="muted">Проверено 25 декабря 2026 года. Разбор для маркируемой одежды в России при продаже физическому лицу. Для других товарных групп и сделок между организациями проверьте отдельные правила.</p>
+<h2>Отказ на выдаче или возврат после покупки?</h2>
+<p>В первом случае начните с проверки, состоялась ли продажа. Во втором найдите документы продажи и возврата. Место, куда Wildberries отправил вещь после отказа по FBS, само по себе не подтверждает её статус в «Честном знаке».</p>
+<ol><li>Сохраните номер заказа и акт возврата. Сверьте артикул, размер и цвет на вещи, бирке и упаковке.</li>
+<li>Отсканируйте именно Data Matrix. Сравните код экземпляра с данными отгрузки. Два одинаковых худи могут иметь один GTIN и разные серийные номера.</li>
+<li>В личном кабинете «Честного знака» проверьте статус, последнее основание выбытия и обработанные документы. Уточните, кто передал сведения по вашей схеме продажи. Не дублируйте уже проведённый возврат.</li></ol>
+<h2>Что делать по результатам сверки</h2>
+<div style="overflow:auto"><table style="width:100%;text-align:left;border-spacing:12px"><thead><tr><th>Что обнаружили</th><th>Следующий шаг</th></tr></thead><tbody>
+<tr><td>Код совпал и уже в обороте</td><td>Сверьте принадлежность товара и документы. Если расхождений нет, повторно подавать возврат только из-за поступления коробки не нужно.</td></tr>
+<tr><td>Код совпал, но выбыл при продаже</td><td>Проверьте, принят ли документ возврата. Если операция отсутствует, согласуйте её с ответственным участником. Для дистанционной продажи в личном кабинете предусмотрен соответствующий вид возврата. Дождитесь обработки и снова проверьте статус.</td></tr>
+<tr><td>Кода нет или он повреждён, экземпляр невозможно идентифицировать по маркировке</td><td>Отложите вещь. Если она предназначена для перепродажи, собственник может выполнить перемаркировку. Выберите причину по исходной операции, например «Возврат в случае дистанционной продажи». Не копируйте этикетку соседней вещи.</td></tr>
+<tr><td>Код читается, но относится к другому экземпляру</td><td>Зафиксируйте расхождение и запросите проверку у площадки. Не оформляйте возврат по чужому коду. Сначала установите, что именно вернулось.</td></tr></tbody></table></div>
+<p><b>Исключение для брака.</b> Если при таком возврате товар без пригодного кода оказался бракованным и его больше не предложат к продаже ни покупателю, ни другой организации, оператор указывает, что перемаркировка не требуется. Зафиксируйте решение о дальнейшей судьбе вещи отдельно.</p>
+<div class="case"><h2>Пример склада с 12 возвратами</h2><p>Условно у семи худи код совпал и уже в обороте, у трёх код цел, но числится выбывшим после продажи, у одного потеряна бирка, ещё у одного не совпал серийный номер. Все вещи предполагается продать снова.</p><p>Из 12 возвратов только один сразу попадает на проверку необходимости перемаркировки. Три требуют сверки возвратных документов, один — разбора расхождения. Если идентичность вещи без бирки подтверждена другими данными и выбран путь перемаркировки, в <a href="./#calc">калькулятор КИЗ</a> для этой операции внесите одну единицу.</p></div>
+<h2>Что записать в журнал приёмки</h2><p>Одна строка на вещь. Укажите номер заказа, артикул и размер, совпадение кода, статус и дату проверки, документ последней операции, решение и ответственного. Полные коды и сведения покупателей в публичных обращениях не размещайте.</p>
+<p><a href="gtin-check.html">Проверка GTIN</a> поможет проверить формат товарного номера. Принадлежность серийного номера и статус в ГИС МТ она не подтверждает.</p>
+<h2>Первоисточники</h2><ul>"""
+ body += ''.join('<li><a href="'+url+'">'+label+'</a></li>' for url,label in zip(wb_sources,['Честный знак — возврат одежды в оборот, 21.12.2026','Честный знак — исключение для брака','Wildberries — маркировка заказов и отказ покупателя по FBS']))+'</ul>'
+ html=html[:html.index('</h1>')+5]+body+html[html.index('<h2>Как подготовить запрос'):]
+ return re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="'+wb_desc+'">',html, count=1)
+
 old=[];articles=[]
 for srcfile in sorted(Path('.').glob('*.html')):
  html=read(srcfile.name);h=re.search(r'<h1[^>]*>(.*?)</h1>',html,re.S)
  if not h:continue
  title=re.sub('<[^>]+>','',h[1]);url=BASE+('' if srcfile.name=='index.html' else srcfile.name);old.append(url)
+ if srcfile.name==wb_return:html=wb_update(html)
+ if srcfile.name=='market-06.html':html=html.replace('</article>','<p><a href="market-05.html">Разобрать 12 возвратов одежды с WB по статусам КИЗ →</a></p></article>',1)
  if srcfile.name=='index.html':
   html=html.replace('</header>','</header><div class="wrap"><nav style="padding:12px 0;display:flex;gap:12px 23px;flex-wrap:wrap;font-weight:650">'+nav+'</nav></div>',1)
   if 'products.html' not in html:html=html.replace('<main>','<main><nav>'+nav+'</nav>',1)
@@ -143,6 +175,7 @@ for srcfile in sorted(Path('.').glob('*.html')):
   articles.append({'url':url,'title':title,'text':' '.join(re.sub('<[^>]*>',' ',html.split('<article>')[-1].split('</article>')[0]).split())})
  schema={'@type':kind,'name':title,'url':url,'inLanguage':'ru','publisher':{'@id':org['@id']}}
  if kind=='Article':schema.update(headline=title,author={'@id':org['@id']})
+ if srcfile.name==wb_return:schema.update(dateModified=wb_date,citation=wb_sources,description=wb_desc)
  html=html.replace('</head>',ld({'@graph':[org,schema]})+'</head>',1) if '</head>' in html else html.replace('<main>',ld({'@graph':[org,schema]})+'<main>',1)
  write(srcfile.name,html)
 write('prefill.js',"""(()=>{let k=new URLSearchParams(location.search).get('product'),input=document.getElementById('item');if(input&&/^p[0-9]{4}$/.test(k||'')){fetch('api/v1/products/'+k+'.json').then(r=>r.json()).then(d=>{if(!input.value){input.value=d.name;input.dispatchEvent(new Event('input',{bubbles:true}))}}).catch(()=>{})}})()""")
@@ -205,7 +238,7 @@ for fn in ['index.html', 'check.html', 'gtin-check.html', 'p0113.html', 'p0304.h
  write(fn,raw39.replace('</main>','<div style="padding:20px"><h2>Сертификация и маркировка товаров для продажи в России</h2><p><a style="text-decoration:underline" href="mebel-rf.html">Сертификация мебели под своей маркой в России ↗</a></p><p><a style="text-decoration:underline" href="ryukzak-rf.html">Городской или дошкольный рюкзак для маркетплейса ↗</a></p><p><a style="text-decoration:underline" href="svet-rf.html">Импорт светильников из Китая в РФ ↗</a></p><p><a style="text-decoration:underline" href="udlinitel-rf.html">Проверка документов на партию удлинителей ↗</a></p><p><a style="text-decoration:underline" href="kiz-rf.html">Маркировка «Честный знак» и КИЗ при смене артикула ↗</a></p></div>'+'</main>',1))
 with (OUT/'api/v1/knowledge.jsonl').open('a',encoding='utf8') as f39:
  for item39 in records39:f39.write(dump(dict(type='guide',data=item39))+'\n')
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in sorted(set(pages+old)))+'</urlset>')
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc>'+('<lastmod>'+wb_date+'</lastmod>' if u in (BASE+wb_return,BASE+'market-06.html') else '')+'</url>' for u in sorted(set(pages+old)))+'</urlset>')
 assert len(list((OUT/'api/v1/products').glob('*.json')))==1000
 for f in OUT.glob('*.html'):
  for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>',f.read_text(),re.S):json.loads(raw)
