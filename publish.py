@@ -156,11 +156,52 @@ def wb_update(html):
  html=html[:html.index('</h1>')+5]+body+html[html.index('<h2>Как подготовить запрос'):]
  return re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="'+wb_desc+'">',html, count=1)
 
+diag_date='2026-12-28'
+diag_files=('codes-04.html','market-04.html','market-09.html')
+diag_sources=['https://markirovka.ru/knowledge/fast_start/start/proverka-skanera-data-matrix-instruktsiya','https://seller.wildberries.ru/instructions/ru/ru/material/kiz-common-errors']
+diag_desc='Что делать, если КИЗ не читается или площадка отклоняет код. Проверьте сканер, этикетку, соответствие товара и историю операций без загрузки кодов.'
+diag_body="""<section id="diagnosis"><h2>Почему КИЗ не проходит проверку перед поставкой на WB или Ozon?</h2>
+<p>Сначала прочитайте на том же рабочем месте другую заведомо исправную этикетку Data Matrix. Затем проверьте спорную этикетку вторым устройством. Если оба устройства её читают, сверьте товар и историю кода до перепечатки.</p>
+<p>Выберите наблюдаемый результат. Подсказка работает в браузере без ввода кодов, обращения в ГИС МТ или отправки заявки. Она не подтверждает допуск к продаже.</p>
+<div class="card"><label>Что произошло?<select id="symptom">
+<option>Код не считывается</option><option>Прочитан другой размер или артикул</option><option>Один код встречается дважды</option><option>Код читается, площадка отклоняет его</option></select></label>
+<label id="control">Исправная этикетка на этом рабочем месте<select id="sample"><option>Ещё не проверяли</option><option>Читается</option><option>Не читается</option></select></label>
+<label id="second">Спорная этикетка на другом устройстве<select id="other"><option>Ещё не проверяли</option><option>Читается</option><option>Не читается</option></select></label>
+<p aria-live="polite"><b id="advice">Начните с контрольного сканирования.</b></p></div>
+<h2>Как проверить вывод</h2>
+<ol><li><b>Печать.</b> Если исправная этикетка читается, а спорная не читается на двух устройствах, осмотрите сгиб, блики плёнки и перекрытие складским стикером. Отложите экземпляр. Не наклеивайте на него код другой вещи.</li>
+<li><b>Оборудование.</b> Если на другом устройстве код читается, сравните настройки сканеров и передачу данных в складскую программу. Звуковой сигнал ещё не доказывает, что программа получила строку целиком. Проведите тест в режиме без оформления отгрузки.</li>
+<li><b>Несовпадение.</b> Сравните вариант товара в заказе с биркой и карточкой. При совпадении GTIN у двух одинаковых товаров отдельно сравните серийные номера. Повтор в файле может означать двойное сканирование одной вещи.</li>
+<li><b>Отказ после чтения.</b> Запишите точный текст ошибки, схему поставки и этап отказа. Сверьте статус экземпляра и обработку последнего документа в личном кабинете «Честного знака». Для возврата одежды действует <a href="market-05.html">отдельный порядок проверки</a>.</li></ol>
+<div class="case"><h2>Условный пример с двумя коробами</h2><p>В первом коробе 20 футболок, во втором 15. В файле 35 строк и 34 уникальных кода экземпляра. Если один предмет отсканировали дважды, ещё один могли пропустить. Простое удаление повтора оставит 34 строки на 35 вещей. Разложите единицы по коробам, повторите сверку поштучно и сравните два списка. Если одинаковый код действительно нанесён на две вещи, отложите обе до выяснения причины.</p></div>
+<p><a href="gtin-check.html">Проверить GTIN и повторы</a> · <a href="market-04.html">Разобрать отказ Ozon</a> · <a href="./#calc">Оценить стоимость КИЗ</a>. В расчёт включайте только подтверждённую потребность в новых кодах.</p>
+<p>Проверено 28 декабря 2026 года. Источники для сверки — <a href="%s">инструкция «Честного знака» по сканерам</a> и <a href="%s">справка Wildberries об ошибках КИЗ</a>. Алгоритм складской проверки составлен для самопроверки. Причину отказа Ozon уточняйте по сообщению в кабинете конкретной поставки.</p></section>"""%tuple(diag_sources)
+diag_js="""<script>
+(()=>{
+const el=id=>document.getElementById(id),idx=id=>el(id).selectedIndex;
+function run(){
+ const issue=idx('symptom'),sample=idx('sample'),other=idx('other');
+ el('control').hidden=el('second').hidden=issue!==0;
+ const steps=['','Сверьте вариант товара с заданием на печать. Перепечатка прежнего изображения несоответствие не исправит.','Пересканируйте физические единицы отдельно. Отличите повтор записи от двух одинаковых этикеток.','Проверьте, какой код отклонён — логистический или товарный. Для КИЗ сопоставьте статус, историю и сообщение площадки.'];
+ el('advice').textContent=steps[issue]||(!sample?'Проверьте исправную этикетку на этом рабочем месте.':!other?'Проверьте спорную этикетку на другом рабочем устройстве.':other===1?'Код удалось прочитать. Проверьте первое рабочее место и передачу данных в программу.':sample===1?'Вероятна проблема этикетки. Осмотрите печать и упаковку, отложите единицу.':'Причина пока не установлена. Проверьте исправную этикетку на втором устройстве и отдельно протестируйте первое рабочее место.');
+}
+for(const id of ['symptom','sample','other'])el(id).addEventListener('change',run);
+run();
+})();
+</script>"""
+def diagnostic(html,fn):
+ if fn==diag_files[0]:
+  html=html[:html.index('</h1>')+5]+diag_body+html[html.index('<h2>Как подготовить запрос'):]
+  html=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="'+diag_desc+'">',html,count=1)
+  return html.replace('</body>',diag_js+'</body>')
+ return html.replace('</h1>','</h1><p><a href="codes-04.html#diagnosis">Определить причину ошибки КИЗ без ввода кода →</a></p>',1)
+
 old=[];articles=[]
 for srcfile in sorted(Path('.').glob('*.html')):
  html=read(srcfile.name);h=re.search(r'<h1[^>]*>(.*?)</h1>',html,re.S)
  if not h:continue
  title=re.sub('<[^>]+>','',h[1]);url=BASE+('' if srcfile.name=='index.html' else srcfile.name);old.append(url)
+ if srcfile.name in diag_files:html=diagnostic(html,srcfile.name)
  if srcfile.name==wb_return:html=wb_update(html)
  if srcfile.name=='market-06.html':html=html.replace('</article>','<p><a href="market-05.html">Разобрать 12 возвратов одежды с WB по статусам КИЗ →</a></p></article>',1)
  if srcfile.name=='index.html':
@@ -175,6 +216,7 @@ for srcfile in sorted(Path('.').glob('*.html')):
   articles.append({'url':url,'title':title,'text':' '.join(re.sub('<[^>]*>',' ',html.split('<article>')[-1].split('</article>')[0]).split())})
  schema={'@type':kind,'name':title,'url':url,'inLanguage':'ru','publisher':{'@id':org['@id']}}
  if kind=='Article':schema.update(headline=title,author={'@id':org['@id']})
+ if srcfile.name==diag_files[0]:schema.update(dateModified=diag_date,description=diag_desc,citation=diag_sources)
  if srcfile.name==wb_return:schema.update(dateModified=wb_date,citation=wb_sources,description=wb_desc)
  html=html.replace('</head>',ld({'@graph':[org,schema]})+'</head>',1) if '</head>' in html else html.replace('<main>',ld({'@graph':[org,schema]})+'<main>',1)
  write(srcfile.name,html)
@@ -238,7 +280,7 @@ for fn in ['index.html', 'check.html', 'gtin-check.html', 'p0113.html', 'p0304.h
  write(fn,raw39.replace('</main>','<div style="padding:20px"><h2>Сертификация и маркировка товаров для продажи в России</h2><p><a style="text-decoration:underline" href="mebel-rf.html">Сертификация мебели под своей маркой в России ↗</a></p><p><a style="text-decoration:underline" href="ryukzak-rf.html">Городской или дошкольный рюкзак для маркетплейса ↗</a></p><p><a style="text-decoration:underline" href="svet-rf.html">Импорт светильников из Китая в РФ ↗</a></p><p><a style="text-decoration:underline" href="udlinitel-rf.html">Проверка документов на партию удлинителей ↗</a></p><p><a style="text-decoration:underline" href="kiz-rf.html">Маркировка «Честный знак» и КИЗ при смене артикула ↗</a></p></div>'+'</main>',1))
 with (OUT/'api/v1/knowledge.jsonl').open('a',encoding='utf8') as f39:
  for item39 in records39:f39.write(dump(dict(type='guide',data=item39))+'\n')
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc>'+('<lastmod>'+wb_date+'</lastmod>' if u in (BASE+wb_return,BASE+'market-06.html') else '')+'</url>' for u in sorted(set(pages+old)))+'</urlset>')
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc>'+('<lastmod>'+diag_date+'</lastmod>' if u in [BASE+x for x in diag_files] else '<lastmod>'+wb_date+'</lastmod>' if u in (BASE+wb_return,BASE+'market-06.html') else '')+'</url>' for u in sorted(set(pages+old)))+'</urlset>')
 assert len(list((OUT/'api/v1/products').glob('*.json')))==1000
 for f in OUT.glob('*.html'):
  for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>',f.read_text(),re.S):json.loads(raw)
