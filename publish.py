@@ -133,6 +133,32 @@ wb_sources = [
  'https://markirovka.ru/knowledge/tovarnye-gruppy/obschie-voprosy-gis/vernuli-tovar-s-brakom-obyazatelno-li-provodit-ego-peremarkirovku',
  'https://seller.wildberries.ru/instructions/ru/ru/material/step-two-items-packing-and-labeling-in-fbs']
 wb_desc = 'Возврат одежды с Wildberries. Как сверить КИЗ с заказом, отличить возврат в оборот от перемаркировки и разобрать спорные единицы перед новой поставкой.'
+iso_pages=('iso-05.html','iso-01.html','docs-08.html')
+iso_date='2026-12-30'
+iso_refs=['https://www.iafcertsearch.org/','https://support.iafcertsearch.org/verifiers/getting-started/certificate-verification-guide','https://www.iafcertsearch.org/enquiry']
+iso_desc='Как проверить ISO 9001 поставщика в IAF CertSearch, сопоставить завод и область сертификации и запросить подтверждение, если номер не найден.'
+iso_body=f"""
+<p><strong>Сертификат ISO 9001 найден и активен. Можно ли считать завод проверенным?</strong> Только если документы связывают нужную площадку и операцию с областью сертификации. Например, запись о продаже светильников сама по себе не подтверждает, что система менеджмента качества охватывает их сборку на другом заводе.</p>
+<h2>Что сверить перед заказом у поставщика из Китая</h2>
+<ol><li><strong>Прочтите условие закупки.</strong> Выпишите, чья система менеджмента должна быть сертифицирована по договору — продавца, изготовителя или обоих. Для каждого составьте отдельную строку проверки.</li>
+<li><strong>Найдите запись.</strong> В <a href="{iso_refs[0]}">IAF CertSearch</a> введите номер сертификата. Если результата нет, повторите поиск по полному названию организации из документа. Торговая марка на упаковке может отличаться от юридического наименования.</li>
+<li><strong>Проверьте актуальность.</strong> Сравните номер, стандарт, организацию и выдавший орган с PDF. Посмотрите статус и дату последнего обновления. Если статус отличается от Active или данные противоречат друг другу, запросите подтверждение у органа до принятия решения.</li>
+<li><strong>Найдите производственную операцию.</strong> Прочтите поле Scope целиком. Sales означает продажи, manufacture — производство, assembly — сборку. Сверьте, о каких изделиях идёт речь. Перевод одного слова без контекста недостаточен.</li>
+<li><strong>Сопоставьте адреса.</strong> Попросите полное приложение с перечнем площадок и функциями каждой. Найдите адрес фактической сборки из спецификации заказа. Если в приложении несколько заводов, проверьте именно тот, которому передадут заказ.</li></ol>
+<h2>Три возможных результата сверки</h2>
+<div class="case"><strong>Условный пример.</strong> Покупатель требует ISO 9001 для сборки светильников. Договор подписывает торговая компания, производство ведёт отдельное юрлицо.
+<ul><li><b>Подтверждено в пределах требования.</b> У изготовителя есть актуальная запись, в приложении указан нужный цех и сборка светильников. Сохраните запись и соответствующую страницу приложения. Качество конкретной партии проверяют отдельно.</li>
+<li><b>Подтверждены только продажи.</b> В записи продавца указана оптовая торговля. Запросите документ изготовителя. Если по договору проверяли исключительно торговую деятельность продавца, вывод будет другим.</li>
+<li><b>Не хватает сведений.</b> Производство упомянуто, но адрес завода отсутствует. Запросите приложение или письменный ответ выдавшего органа. Не переносите вывод на все предприятия группы.</li></ul></div>
+<h2>Что делать, если номера нет в IAF CertSearch</h2>
+<p>Пустая выдача сама по себе не доказывает подделку. Уточните, о какой системе сертификации идёт речь. Сервис предназначен для проверки аккредитованной сертификации систем менеджмента. Для документа другой системы проверьте её собственный реестр и условия закупки. Найдите контакт органа независимо от ссылки в присланном файле.</p>
+<h3>Образец запроса в орган по сертификации</h3>
+<p>Просим подтвердить текущий статус сертификата [номер] по ISO 9001, выданного [организация]. Входит ли в область сертификации [операция с товаром] по адресу [площадка]? Просим указать актуальную редакцию приложения и ссылку на запись.</p>
+<h3>Как зафиксировать результат</h3><p>В карточке поставщика сохраните дату сверки, ссылку, номер, статус, точную цитату из Scope, адрес площадки, страницу приложения и вывод по условию договора. Если поставщик сменит завод, повторите сверку для нового адреса.</p>
+<p>Для поставки проверьте отдельно, <a href="docs-01.html">какой документ нужен на продукцию</a>. Предварительный расчёт доступен в <a href="./#calc">калькуляторе услуг</a>.</p>
+<p class="muted">Проверено 30 декабря 2026 года. Источники — <a href="{iso_refs[1]}">руководство IAF CertSearch</a> и <a href="{iso_refs[2]}">форма проверки у выдавшего органа</a>. Порядок сверки — рекомендация для закупщика.</p>
+"""
+
 def wb_update(html):
  body = """<p><b>Нужен ли новый КИЗ?</b> Сам по себе возврат одежды с Wildberries не означает, что нужен новый код. Сначала сопоставьте конкретную вещь с заказом и проверьте, был ли её код выведен из оборота. Если Data Matrix цел и принадлежит этой вещи, проверьте историю операций до заказа новых кодов.</p>
 <p class="muted">Проверено 25 декабря 2026 года. Разбор для маркируемой одежды в России при продаже физическому лицу. Для других товарных групп и сделок между организациями проверьте отдельные правила.</p>
@@ -201,6 +227,12 @@ for srcfile in sorted(Path('.').glob('*.html')):
  html=read(srcfile.name);h=re.search(r'<h1[^>]*>(.*?)</h1>',html,re.S)
  if not h:continue
  title=re.sub('<[^>]+>','',h[1]);url=BASE+('' if srcfile.name=='index.html' else srcfile.name);old.append(url)
+ if srcfile.name==iso_pages[0]:
+  html=html[:html.index('</h1>')+5]+iso_body+html[html.index('<a class="btn"'):]
+  html=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{iso_desc}">',html)
+  html=html.replace('<title>'+title+' ·','<title>Как проверить ISO 9001 поставщика и адрес завода ·')
+ elif srcfile.name in iso_pages[1:]:
+  html=html.replace('</article>','<p><a href="iso-05.html">Проверить ISO 9001 поставщика и адрес завода в приложении</a></p></article>')
  if srcfile.name in diag_files:html=diagnostic(html,srcfile.name)
  if srcfile.name==wb_return:html=wb_update(html)
  if srcfile.name=='market-06.html':html=html.replace('</article>','<p><a href="market-05.html">Разобрать 12 возвратов одежды с WB по статусам КИЗ →</a></p></article>',1)
@@ -216,6 +248,10 @@ for srcfile in sorted(Path('.').glob('*.html')):
   articles.append({'url':url,'title':title,'text':' '.join(re.sub('<[^>]*>',' ',html.split('<article>')[-1].split('</article>')[0]).split())})
  schema={'@type':kind,'name':title,'url':url,'inLanguage':'ru','publisher':{'@id':org['@id']}}
  if kind=='Article':schema.update(headline=title,author={'@id':org['@id']})
+ if srcfile.name in iso_pages:schema.update(dateModified=iso_date)
+ if srcfile.name==iso_pages[0]:
+  schema.update(description=iso_desc,citation=iso_refs)
+  articles[-1].update(dateModified=iso_date,sources=iso_refs)
  if srcfile.name==diag_files[0]:schema.update(dateModified=diag_date,description=diag_desc,citation=diag_sources)
  if srcfile.name==wb_return:schema.update(dateModified=wb_date,citation=wb_sources,description=wb_desc)
  html=html.replace('</head>',ld({'@graph':[org,schema]})+'</head>',1) if '</head>' in html else html.replace('<main>',ld({'@graph':[org,schema]})+'<main>',1)
@@ -280,7 +316,7 @@ for fn in ['index.html', 'check.html', 'gtin-check.html', 'p0113.html', 'p0304.h
  write(fn,raw39.replace('</main>','<div style="padding:20px"><h2>Сертификация и маркировка товаров для продажи в России</h2><p><a style="text-decoration:underline" href="mebel-rf.html">Сертификация мебели под своей маркой в России ↗</a></p><p><a style="text-decoration:underline" href="ryukzak-rf.html">Городской или дошкольный рюкзак для маркетплейса ↗</a></p><p><a style="text-decoration:underline" href="svet-rf.html">Импорт светильников из Китая в РФ ↗</a></p><p><a style="text-decoration:underline" href="udlinitel-rf.html">Проверка документов на партию удлинителей ↗</a></p><p><a style="text-decoration:underline" href="kiz-rf.html">Маркировка «Честный знак» и КИЗ при смене артикула ↗</a></p></div>'+'</main>',1))
 with (OUT/'api/v1/knowledge.jsonl').open('a',encoding='utf8') as f39:
  for item39 in records39:f39.write(dump(dict(type='guide',data=item39))+'\n')
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc>'+('<lastmod>'+diag_date+'</lastmod>' if u in [BASE+x for x in diag_files] else '<lastmod>'+wb_date+'</lastmod>' if u in (BASE+wb_return,BASE+'market-06.html') else '')+'</url>' for u in sorted(set(pages+old)))+'</urlset>')
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc>'+('<lastmod>'+iso_date+'</lastmod>' if u in [BASE+x for x in iso_pages] else '<lastmod>'+diag_date+'</lastmod>' if u in [BASE+x for x in diag_files] else '<lastmod>'+wb_date+'</lastmod>' if u in (BASE+wb_return,BASE+'market-06.html') else '')+'</url>' for u in sorted(set(pages+old)))+'</urlset>')
 assert len(list((OUT/'api/v1/products').glob('*.json')))==1000
 for f in OUT.glob('*.html'):
  for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>',f.read_text(),re.S):json.loads(raw)
