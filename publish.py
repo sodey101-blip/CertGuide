@@ -222,11 +222,42 @@ def diagnostic(html,fn):
   return html.replace('</body>',diag_js+'</body>')
  return html.replace('</h1>','</h1><p><a href="codes-04.html#diagnosis">Определить причину ошибки КИЗ без ввода кода →</a></p>',1)
 
+parts_pages=('import-02.html','import-01.html','codes-06.html')
+parts_date='2027-01-01'
+parts_refs=['https://eec.eaeunion.org/comission/department/catr/ett/','https://eec.eaeunion.org/upload/files/catr/ett/ОПИ_сокращения_доп.ед.изм.pdf']
+parts_desc='Как описать разобранный товар из Китая для подбора ТН ВЭД ЕАЭС. Сравните готовый комплект, неполную поставку и запасные детали по упаковочному листу.'
+parts_body=f"""
+<p><strong>Фабрика указала в инвойсе «parts». Можно ли сразу заявлять детали?</strong> Одного слова в инвойсе недостаточно. Если целое изделие представлено в разобранном виде, по правилу 2а его можно классифицировать как собранное. Для некомплектного изделия важно, сохраняет ли оно основное свойство готового товара. Начните с текста позиции и примечаний по правилу 1.</p>
+<h2 id="boxes">Одна модель в нескольких коробках</h2>
+<p>Условный пример для стеллажа из Китая. На схеме сборки одной модели указаны две боковины, пять полок и один пакет крепежа. Все коробки предъявляют вместе. Сравните три варианта одной заявки на десять стеллажей.</p>
+<div style="overflow:auto"><table><thead><tr><th>Фактическая поставка</th><th>Что проверить до выбора кода</th></tr></thead><tbody>
+<tr><td>20 боковин, 50 полок, 10 пакетов</td><td>По количеству сходятся 10 комплектов. Сверьте артикулы и размеры. По схеме выясните, достаточно ли сборки или предстоит доработка деталей.</td></tr>
+<tr><td>20 боковин, 48 полок, 10 пакетов</td><td>Не хватает двух полок. Полных комплектов по перечню максимум девять. Узнайте, где недостача и как она влияет на функцию изделия. Арифметика сама по себе не определяет код десятого стеллажа.</td></tr>
+<tr><td>20 боковин, 52 полки, 10 пакетов</td><td>Две полки сверх спецификации. Уточните, запасные ли они, и выделите их в сверке для отдельной оценки. Не распределяйте излишек по комплектам автоматически.</td></tr>
+</tbody></table></div>
+<h2>Что запросить у фабрики до отгрузки</h2>
+<ol><li>Сопоставьте каждую модель с чертежом и ведомостью деталей на одну единицу. Для разных размеров заведите отдельные строки.</li>
+<li>В упаковочном листе отметьте номера коробок, количество деталей по артикулам и отдельно запасные части. Приложите фото маркировки коробок.</li>
+<li>Получите перечень операций после ввоза. Если панели ещё нужно раскроить, передайте описание обработки специалисту по классификации.</li>
+<li>Сопоставьте материал, назначение, способ установки и комплектность с действующей редакцией ТН ВЭД. Попросите показать, какое примечание или признак отличает выбранную позицию от соседней.</li></ol>
+<p><strong>Если коробки идут разными поставками,</strong> отдельно укажите даты и состав каждой партии. Вывод для одновременно представленного комплекта нельзя автоматически переносить на разные декларации. До первой отправки уточните порядок декларирования у таможенного представителя.</p>
+<h2>Текст запроса поставщику</h2>
+<blockquote>Пришлите для каждой модели схему сборки, состав материалов и таблицу с графами «артикул детали», «на одно изделие», «номер коробки», «фактически в коробке», «запас». Отметьте, какие операции, кроме сборки, выполняет покупатель. Укажите, что отправите позже.</blockquote>
+<p>Это рабочая памятка для подготовки описания. Код конкретной модели здесь не присваивается. После классификации <a href="codes-06.html">сверьте применимость маркировки</a>. Калькулятор ниже оценивает оформление документов и КИЗ, таможенные платежи в него не входят.</p>
+<p class="muted">Проверено 1 января 2027 года по материалам ЕЭК. <a href="{parts_refs[0]}">ТН ВЭД ЕАЭС и ЕТТ ЕАЭС</a> · <a href="{parts_refs[1]}">Основные правила интерпретации, 1 и 2а (PDF)</a>. При выборе редакции учитывайте дату вступления изменений в силу.</p>
+"""
+
 old=[];articles=[]
 for srcfile in sorted(Path('.').glob('*.html')):
  html=read(srcfile.name);h=re.search(r'<h1[^>]*>(.*?)</h1>',html,re.S)
  if not h:continue
  title=re.sub('<[^>]+>','',h[1]);url=BASE+('' if srcfile.name=='index.html' else srcfile.name);old.append(url)
+ if srcfile.name==parts_pages[0]:
+  html=html[:html.index('</h1>')+5]+parts_body+html[html.index('<a class="btn"'):]
+  html=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{parts_desc}">',html)
+  html=html.replace('<title>'+title+' ·','<title>ТН ВЭД для разобранного товара из Китая — сверка комплекта ·')
+ elif srcfile.name in parts_pages[1:]:
+  html=html.replace('</article>','<p><a href="import-02.html#boxes">Сверить комплект по коробкам перед выбором ТН ВЭД</a></p></article>')
  if srcfile.name==iso_pages[0]:
   html=html[:html.index('</h1>')+5]+iso_body+html[html.index('<a class="btn"'):]
   html=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{iso_desc}">',html)
@@ -248,6 +279,12 @@ for srcfile in sorted(Path('.').glob('*.html')):
   articles.append({'url':url,'title':title,'text':' '.join(re.sub('<[^>]*>',' ',html.split('<article>')[-1].split('</article>')[0]).split())})
  schema={'@type':kind,'name':title,'url':url,'inLanguage':'ru','publisher':{'@id':org['@id']}}
  if kind=='Article':schema.update(headline=title,author={'@id':org['@id']})
+ if srcfile.name in parts_pages:
+  schema.update(dateModified=parts_date)
+  articles[-1].update(dateModified=parts_date)
+ if srcfile.name==parts_pages[0]:
+  schema.update(description=parts_desc,citation=parts_refs)
+  articles[-1].update(sources=parts_refs)
  if srcfile.name in iso_pages:schema.update(dateModified=iso_date)
  if srcfile.name==iso_pages[0]:
   schema.update(description=iso_desc,citation=iso_refs)
@@ -316,7 +353,7 @@ for fn in ['index.html', 'check.html', 'gtin-check.html', 'p0113.html', 'p0304.h
  write(fn,raw39.replace('</main>','<div style="padding:20px"><h2>Сертификация и маркировка товаров для продажи в России</h2><p><a style="text-decoration:underline" href="mebel-rf.html">Сертификация мебели под своей маркой в России ↗</a></p><p><a style="text-decoration:underline" href="ryukzak-rf.html">Городской или дошкольный рюкзак для маркетплейса ↗</a></p><p><a style="text-decoration:underline" href="svet-rf.html">Импорт светильников из Китая в РФ ↗</a></p><p><a style="text-decoration:underline" href="udlinitel-rf.html">Проверка документов на партию удлинителей ↗</a></p><p><a style="text-decoration:underline" href="kiz-rf.html">Маркировка «Честный знак» и КИЗ при смене артикула ↗</a></p></div>'+'</main>',1))
 with (OUT/'api/v1/knowledge.jsonl').open('a',encoding='utf8') as f39:
  for item39 in records39:f39.write(dump(dict(type='guide',data=item39))+'\n')
-write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc>'+('<lastmod>'+iso_date+'</lastmod>' if u in [BASE+x for x in iso_pages] else '<lastmod>'+diag_date+'</lastmod>' if u in [BASE+x for x in diag_files] else '<lastmod>'+wb_date+'</lastmod>' if u in (BASE+wb_return,BASE+'market-06.html') else '')+'</url>' for u in sorted(set(pages+old)))+'</urlset>')
+write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc>'+('<lastmod>'+parts_date+'</lastmod>' if u in [BASE+x for x in parts_pages] else '<lastmod>'+iso_date+'</lastmod>' if u in [BASE+x for x in iso_pages] else '<lastmod>'+diag_date+'</lastmod>' if u in [BASE+x for x in diag_files] else '<lastmod>'+wb_date+'</lastmod>' if u in (BASE+wb_return,BASE+'market-06.html') else '')+'</url>' for u in sorted(set(pages+old)))+'</urlset>')
 assert len(list((OUT/'api/v1/products').glob('*.json')))==1000
 for f in OUT.glob('*.html'):
  for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>',f.read_text(),re.S):json.loads(raw)
